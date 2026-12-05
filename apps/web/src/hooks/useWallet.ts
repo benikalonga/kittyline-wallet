@@ -5,13 +5,13 @@ import { db, OUTGOING } from '../db/local';
 import { syncManager } from '../sync/manager';
 import { useScope } from './useScope';
 
-const KEY = 'kittyline_currency';
+const CURRENCY_SLOT = 'kittyline_currency';
 
 /** The device's wallet, the chosen display currency and its available balance. */
 export function useWallet() {
   const { code } = useScope();
-  const [currency, setCur] = useState<CurrencyCode>(() => (localStorage.getItem(KEY) as CurrencyCode) || 'USD');
-  const setCurrency = (c: CurrencyCode) => { localStorage.setItem(KEY, c); setCur(c); };
+  const [currency, setCur] = useState<CurrencyCode>(() => (localStorage.getItem(CURRENCY_SLOT) as CurrencyCode) || 'USD');
+  const setCurrency = (c: CurrencyCode) => { localStorage.setItem(CURRENCY_SLOT, c); setCur(c); };
   const profile = useLiveQuery(() => db.profile.get(code), [code]);
   const data = useLiveQuery(async () => {
     const main = await db.accounts.get(`${code}:${currency}:MAIN`);
